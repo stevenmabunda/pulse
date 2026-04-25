@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "age": { "type": "number" },
+        "province": { "type": "string", "description": "South African Province" },
+        "gender": { "type": "string" },
+        "race": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "createdAt"]
+    },
+    "Market": {
+      "title": "Topic",
+      "description": "A sentiment topic for an event",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["Politics", "Entertainment", "News", "Business", "Sport"] },
+        "endTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Open", "Closed", "Resolved"] },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "sentimentPercentage": { "type": "number", "description": "Current sentiment percentage (0-100)" },
+              "voteCount": { "type": "number" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" },
+        "likesCount": { "type": "number", "description": "Number of likes" },
+        "sharesCount": { "type": "number", "description": "Number of reshares" },
+        "commentsCount": { "type": "number", "description": "Number of comments" },
+        "marketType": { "type": "string", "enum": ["National", "Street"] },
+        "creatorId": { "type": "string" }
+      },
+      "required": ["title", "category", "endTime", "status", "outcomes", "createdAt", "marketType"]
+    },
+    "Vote": {
+      "title": "Vote",
+      "description": "A vote cast by a user",
+      "type": "object",
+      "properties": {
+        "voteId": { "type": "string" },
+        "marketId": { "type": "string" },
+        "userId": { "type": "string" },
+        "outcomeId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["marketId", "userId", "outcomeId", "timestamp"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment on a topic",
+      "type": "object",
+      "properties": {
+        "marketId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["marketId", "userId", "username", "content", "timestamp"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "User following relationship",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followingId", "timestamp"]
+    },
+    "SeedingJob": {
+      "title": "SeedingJob",
+      "description": "Growth simulation job for a topic",
+      "type": "object",
+      "properties": {
+        "pulseId": { "type": "string" },
+        "pulseTitle": { "type": "string" },
+        "sentimentBias": { "type": "string", "enum": ["Positive", "Negative", "Neutral", "Split"] },
+        "duration": { "type": "string", "enum": ["1h", "3h", "6h"] },
+        "engagementLevel": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "status": { "type": "string", "enum": ["Pending", "Active", "Completed", "Stopped"] },
+        "targetVotes": { "type": "number" },
+        "currentVotes": { "type": "number" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pulseId", "sentimentBias", "duration", "engagementLevel", "status", "targetVotes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile"
+    },
+    "markets/{marketId}": {
+      "schema": "Market",
+      "description": "Topic collection"
+    },
+    "votes/{voteId}": {
+      "schema": "Vote",
+      "description": "Sentiment votes collection"
+    },
+    "comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments collection"
+    },
+    "follows/{followId}": {
+      "schema": "Follow",
+      "description": "User follow relationships"
+    },
+    "seeding_jobs/{jobId}": {
+      "schema": "SeedingJob",
+      "description": "Growth simulation jobs collection"
+    }
+  }
+}

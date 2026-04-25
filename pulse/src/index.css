@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bento-bg: #050505;
+  --color-bento-card: #121214;
+  --color-bento-border: #2A2A2E;
+  --color-bento-muted: #8E9299;
+  --color-mzansi-green: #2E7D32;
+  --color-mzansi-gold: #FFD700;
+  --color-mzansi-red: #C62828;
+  
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-bento-bg text-white min-h-screen selection:bg-mzansi-gold selection:text-black;
+  }
+}
+
+.bento-card {
+  @apply bg-bento-card border border-bento-border rounded-2xl p-6 transition-all duration-300;
+}
+
+.bento-card:hover {
+  @apply border-white/20;
+}
+
+.mzansi-gradient {
+  background: linear-gradient(135deg, #FFD700 0%, #007749 50%, #000000 100%);
+}
+
+.pulse-gradient {
+  background: linear-gradient(90deg, #E91E63 0%, #673AB7 100%);
+}
+
+.text-pulse-gradient {
+  background: linear-gradient(90deg, #E91E63 0%, #C62828 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 8s ease-in-out infinite 2s;
+}
+
+.animate-float-slow {
+  animation: float 10s ease-in-out infinite 1s;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 text-sm font-medium text-white/70 hover:text-white transition-opacity cursor-pointer py-2;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2E;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3A3A3E;
+}

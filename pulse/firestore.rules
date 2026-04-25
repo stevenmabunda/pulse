@@ -1,0 +1,163 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- 0. GLOBAL SAFETY NET ---
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- 1. GLOBAL HELPERS ---
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    function isAdmin() { return isSignedIn() && request.auth.token.email == "mabunda.stevenn@gmail.com"; }
+    
+    // ID Validation (Pillar 3)
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    
+    // Date Validation - Flexible for both String (ISO) and Timestamp
+    function isDate(val) { return val is string || val is timestamp; }
+    
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // --- 2. VALIDATION BLUEPRINTS (Pillar 2) ---
+
+    function isValidUser(data) {
+      return data.userId == request.auth.uid
+        && data.username is string && data.username.size() >= 1 && data.username.size() <= 64
+        && (data.get('fullName', null) == null || (data.fullName is string && data.fullName.size() <= 128))
+        && (data.get('avatarUrl', null) == null || (data.avatarUrl is string))
+        && (data.get('age', null) == null || (data.age is number))
+        && (data.get('province', null) == null || (data.province is string))
+        && (data.get('gender', null) == null || (data.gender is string))
+        && (data.get('race', null) == null || (data.race is string))
+        && isDate(data.createdAt);
+    }
+
+    function isValidMarket(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.category is string
+        && isDate(data.endTime)
+        && data.status in ['Open', 'Closed', 'Resolved']
+        && data.outcomes is list && data.outcomes.size() >= 2
+        && data.marketType in ['National', 'Street']
+        && isDate(data.createdAt)
+        && (data.get('creatorId', null) == null || data.creatorId is string);
+    }
+
+    function isValidVote(data) {
+      return data.userId == request.auth.uid
+        && isValidId(data.marketId)
+        && data.outcomeId is string
+        && isDate(data.timestamp);
+    }
+
+    function isValidComment(data) {
+      return data.userId == request.auth.uid
+        && isValidId(data.marketId)
+        && data.username is string
+        && data.content is string && data.content.size() > 0 && data.content.size() <= 2000
+        && isDate(data.timestamp);
+    }
+
+    function isValidFollow(data) {
+      return data.followerId == request.auth.uid
+        && isValidId(data.followingId)
+        && isDate(data.timestamp);
+    }
+
+    function isValidSeedingJob(data) {
+      return isValidId(data.pulseId)
+        && data.pulseTitle is string
+        && data.sentimentBias in ['Positive', 'Negative', 'Neutral', 'Split']
+        && data.duration in ['1h', '3h', '6h', '9h', '12h']
+        && data.engagementLevel in ['Low', 'Medium', 'High']
+        && data.status in ['Pending', 'Active', 'Completed', 'Stopped']
+        && data.targetVotes is number
+        && (data.get('currentVotes', null) == null || data.currentVotes is number)
+        && (data.get('startTime', null) == null || isDate(data.startTime))
+        && (data.get('endTime', null) == null || isDate(data.endTime))
+        && (data.get('stopReason', null) == null || data.stopReason is string)
+        && isDate(data.createdAt);
+    }
+
+    // --- 3. COLLECTIONS ---
+
+    // Users
+    match /users/{userId} {
+      allow get: if isSignedIn();
+      allow create: if isOwner(userId) && isValidUser(incoming());
+      allow update: if isOwner(userId) && isValidUser(incoming()) 
+        && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'fullName', 'avatarUrl', 'age', 'province', 'gender', 'race']);
+    }
+
+    // Topics (Markets)
+    match /markets/{marketId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && (isAdmin() || (incoming().marketType == 'Street' && isValidMarket(incoming())));
+      
+      // Update logic with complete whitelist including commentsCount and votesCount (Pillar 4)
+      allow update: if isSignedIn() && (
+        isAdmin() || (
+          // Action: Public Participation (Votes, Likes, Returns, Shares)
+          incoming().diff(existing()).affectedKeys().hasAny(['outcomes', 'updatedAt', 'likesCount', 'sharesCount', 'votesCount', 'commentsCount']) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'outcomes', 'updatedAt', 'likesCount', 'sharesCount', 'votesCount', 'commentsCount', 
+            'videoUrl', 'imageUrl', 'imageUrls', 'creatorId', 'creatorAvatarUrl', 'status', 
+            'winningOutcomeId', 'title', 'description', 'category', 'endTime', 'marketType'
+          ])
+        )
+      );
+      allow delete: if isAdmin() || (isSignedIn() && existing().creatorId == request.auth.uid);
+    }
+
+    // Seeding Jobs (Automation Control)
+    match /seeding_jobs/{jobId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidSeedingJob(incoming());
+      allow update: if isAdmin() && isValidSeedingJob(incoming());
+      allow delete: if isAdmin();
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read, list, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+    }
+
+    // Votes (Identity Consistency Pillar 1)
+    match /votes/{voteId} {
+      allow get, list: if isSignedIn() && (resource == null || resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn() && isValidVote(incoming()) && voteId == request.auth.uid + "_" + incoming().marketId;
+    }
+
+    // Comments (Social Persistence)
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidComment(incoming());
+      allow delete: if isAdmin() || (isSignedIn() && isOwner(existing().userId));
+    }
+
+    // Likes (relational guard)
+    match /market_likes/{likeId} {
+      allow read: if true;
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
+      allow delete: if isSignedIn() && isOwner(existing().userId);
+    }
+
+    // Follows (Social Graph)
+    match /follows/{followId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && isValidFollow(incoming()) && followId == request.auth.uid + "_" + incoming().followingId;
+      allow delete: if isSignedIn() && isOwner(existing().followerId);
+    }
+
+    // Connection Test
+    match /_connection_test_/ping {
+      allow read: if true;
+    }
+  }
+}
