@@ -67,6 +67,7 @@ import { cn } from './lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { VideoPlayer } from './components/VideoPlayer';
 import { CommandCenter } from './components/CommandCenter';
+import { PulseHome } from './components/home/PulseHome';
 
 const PROVINCES = [
   'Gauteng', 'Western Cape', 'KwaZulu-Natal', 'Eastern Cape', 
@@ -992,500 +993,6 @@ export default function App() {
     }
   };
 
-  if (!user) {
-    return (
-      <div className="relative min-h-screen bg-[#020203] text-white selection:bg-mzansi-gold selection:text-black font-sans overflow-x-hidden">
-          {/* Background Decorative Elements */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-             {/* Floating Social Cards - Simulated positions based on the image */}
-             
-             {/* Loadshedding Tweet (Top Left) */}
-             <motion.div 
-               initial={{ opacity: 0, x: -100, y: 50, rotate: -5 }}
-               animate={{ opacity: 1, x: 0, y: 0 }}
-               transition={{ duration: 1, delay: 0.2 }}
-               className="absolute top-[10%] left-[5%] md:left-[10%] w-[280px] bento-card border-white/5 bg-black/60 backdrop-blur-md p-4 animate-float hidden md:block"
-             >
-               <div className="flex items-center gap-2 mb-3">
-                 <div className="w-8 h-8 rounded-full bg-mzansi-gold/20 flex items-center justify-center text-xs">J</div>
-                 <div>
-                   <div className="text-[10px] font-bold">@JustSaying</div>
-                   <div className="text-[8px] opacity-40">2h ago</div>
-                 </div>
-               </div>
-               <p className="text-xs mb-3">Loadshedding again? 💡 How are we still here? #UnpopularOpinion</p>
-               <div className="flex items-center gap-4 text-[10px] opacity-40">
-                 <span>💬 32</span>
-                 <span>🔄 128</span>
-                 <span>❤️ 4.2k</span>
-               </div>
-             </motion.div>
-
-             {/* Ramaphosa Tweet (Mid Left) */}
-             <motion.div 
-               initial={{ opacity: 0, x: -100, y: 200, rotate: 5 }}
-               animate={{ opacity: 1, x: 0, y: 150 }}
-               transition={{ duration: 1, delay: 0.4 }}
-               className="absolute top-[25%] left-[2%] md:left-[5%] w-[260px] bento-card border-white/5 bg-black/60 backdrop-blur-md p-4 animate-float-delayed hidden md:block"
-             >
-               <div className="flex items-center gap-2 mb-3">
-                 <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-xs text-blue-400">V</div>
-                 <div>
-                   <div className="text-[10px] font-bold text-blue-400">@MzansiVoice</div>
-                   <div className="text-[8px] opacity-40">4h ago</div>
-                 </div>
-               </div>
-               <p className="text-xs mb-3 italic">"Ramaphosa must go! We deserve better. #NotMyPresident"</p>
-               <div className="flex items-center gap-4 text-[10px] opacity-40">
-                 <span>💬 215</span>
-                 <span>🔄 647</span>
-                 <span>❤️ 2.8k</span>
-               </div>
-             </motion.div>
-
-             {/* Amapiano Instagram (Top Right) */}
-             <motion.div 
-               initial={{ opacity: 0, x: 100, y: 50, rotate: 10 }}
-               animate={{ opacity: 1, x: 0, y: 0 }}
-               transition={{ duration: 1, delay: 0.3 }}
-               className="absolute top-[10%] right-[10%] w-[220px] rounded-3xl overflow-hidden border border-white/10 bg-black/60 backdrop-blur-md animate-float-slow hidden lg:block"
-             >
-               <div className="h-60 bg-gradient-to-br from-pink-500/20 to-purple-600/20 relative flex items-end p-4">
-                 <img src="https://picsum.photos/seed/dance/300/400" className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay" />
-                 <div className="absolute top-3 right-3 text-white">❤️</div>
-                 <div className="relative z-10">
-                   <p className="text-sm font-black italic uppercase leading-tight">Amapiano forever! 🔥🔥</p>
-                   <p className="text-[8px] font-bold opacity-60 uppercase tracking-widest mt-1">Send message...</p>
-                 </div>
-               </div>
-             </motion.div>
-
-             {/* Petrol Price Facebook (Mid Right) */}
-             <motion.div 
-               initial={{ opacity: 0, x: 100, y: 250, rotate: -5 }}
-               animate={{ opacity: 1, x: 0, y: 200 }}
-               transition={{ duration: 1, delay: 0.5 }}
-               className="absolute top-[30%] right-[5%] w-[280px] bento-card border-white/5 bg-[#18191a] p-4 hidden lg:block animate-float"
-             >
-               <div className="flex items-center gap-2 mb-3">
-                 <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-xs">M</div>
-                 <div>
-                   <div className="text-[10px] font-bold">Mzansi Talk</div>
-                   <div className="text-[8px] opacity-40">2h • 🌐</div>
-                 </div>
-               </div>
-               <p className="text-xs mb-3 leading-tight font-medium">Petrol price increase again! Where is it ending? 😡</p>
-               <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] font-bold opacity-60">
-                 <div className="flex gap-4">
-                   <span>👍 Like</span>
-                   <span>💬 Comment</span>
-                 </div>
-                 <span>↗️ Share</span>
-               </div>
-             </motion.div>
-
-             {/* TikTok Style (Bottom Left) */}
-             <motion.div 
-                initial={{ opacity: 0, y: 200 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.6 }}
-                className="absolute bottom-[-10%] left-[15%] w-[200px] h-80 rounded-[3rem] border-4 border-white/10 bg-black overflow-hidden hidden xl:block shadow-2xl"
-             >
-               <img src="https://picsum.photos/seed/mzansi/300/600" className="w-full h-full object-cover opacity-50" />
-               <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black to-transparent">
-                  <div className="text-[10px] font-bold mb-1">@Lebo_01</div>
-                  <p className="text-[9px] opacity-80 leading-tight">Yoh this country neh 😂 #JustSaying #Mzansi</p>
-               </div>
-               <div className="absolute right-3 bottom-20 flex flex-col items-center gap-4">
-                 <div className="w-8 h-8 rounded-full bg-mzansi-gold/20 flex items-center justify-center text-[8px]">10.2K</div>
-                 <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[8px]">1.3K</div>
-               </div>
-             </motion.div>
-
-             {/* YouTube Style (Bottom Right) */}
-             <motion.div 
-               initial={{ opacity: 0, y: 200 }}
-               animate={{ opacity: 1, y: 0 }}
-               transition={{ duration: 1, delay: 0.7 }}
-               className="absolute bottom-[20%] right-[15%] w-[240px] bento-card border-white/5 bg-black/80 flex flex-col gap-2 p-0 overflow-hidden hidden xl:block"
-             >
-               <div className="relative aspect-video bg-mzansi-red/10">
-                 <img src="https://picsum.photos/seed/politics/400/225" className="w-full h-full object-cover opacity-40" />
-                 <div className="absolute bottom-2 right-2 bg-black/80 text-[8px] px-1 rounded font-bold">8:47</div>
-               </div>
-               <div className="p-3">
-                 <h4 className="text-[10px] font-black uppercase mb-1">ANOTHER DAY SAME PROBLEMS #SOUTHAFRICA</h4>
-                 <div className="text-[8px] opacity-40">3.2K views • 2 hours ago</div>
-               </div>
-             </motion.div>
-
-             {/* Ambient Glows */}
-             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-mzansi-gold/10 rounded-full blur-[120px]" />
-             <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-mzansi-red/10 rounded-full blur-[120px]" />
-
-             {/* Discrete Chat Bubbles */}
-             <motion.div 
-               initial={{ opacity: 0, scale: 0.8 }}
-               animate={{ opacity: 1, scale: 1 }}
-               transition={{ delay: 1.2 }}
-               className="absolute top-[60%] right-[25%] bg-[#1a1a1b] p-3 rounded-2xl rounded-tr-none border border-white/10 shadow-2xl hidden md:block"
-             >
-                <p className="text-[10px] font-bold">Bro this clip 😂😂😂 <span className="opacity-40 ml-2">12:45</span></p>
-             </motion.div>
-
-             <motion.div 
-               initial={{ opacity: 0, scale: 0.8 }}
-               animate={{ opacity: 1, scale: 1 }}
-               transition={{ delay: 1.4 }}
-               className="absolute top-[65%] right-[28%] bg-[#053e31] p-3 rounded-2xl rounded-tl-none border border-white/10 shadow-2xl hidden md:block"
-             >
-                <div className="flex items-center gap-2">
-                  <p className="text-[10px] font-bold">Too real! <span className="opacity-40 ml-2">12:45</span></p>
-                  <Check size={10} className="text-mzansi-gold" />
-                </div>
-             </motion.div>
-
-             {/* Additional Dynamic Heading Tweets based on Actual Topics */}
-             {markets.length >= 2 && (
-               <>
-                 <motion.div 
-                   initial={{ opacity: 0, x: -50, rotate: -10 }}
-                   animate={{ opacity: 1, x: 0 }}
-                   transition={{ duration: 1.2, delay: 0.8 }}
-                   className="absolute top-[45%] left-[8%] w-[240px] bento-card border-white/5 bg-black/40 backdrop-blur-sm p-4 animate-float hidden xl:block"
-                 >
-                   <div className="flex items-center gap-2 mb-2">
-                     <div className="w-6 h-6 rounded-full bg-mzansi-gold/20 flex items-center justify-center text-[10px] text-mzansi-gold font-bold">P</div>
-                     <div className="text-[10px] font-bold">@Pulse_Insider</div>
-                   </div>
-                   <p className="text-[10px] font-medium leading-tight mb-2 italic">"{markets[0].title}" — People are divided! 🇿🇦</p>
-                   <div className="flex items-center gap-3 text-[8px] opacity-40">
-                     <span>💬 {markets[0].votesCount || 0}</span>
-                     <span>❤️ {markets[0].likesCount || 0}</span>
-                   </div>
-                 </motion.div>
-
-                 <motion.div 
-                   initial={{ opacity: 0, x: 50, rotate: 5 }}
-                   animate={{ opacity: 1, x: 0 }}
-                   transition={{ duration: 1.5, delay: 0.9 }}
-                   className="absolute top-[55%] right-[10%] w-[200px] border border-white/5 bg-gradient-to-br from-mzansi-gold/5 to-transparent backdrop-blur-md p-4 rounded-3xl animate-float-delayed hidden xl:block"
-                 >
-                   <div className="flex items-center justify-between mb-2">
-                     <div className="text-[8px] font-black uppercase tracking-widest text-mzansi-gold">Top Pulse</div>
-                     <Zap size={12} className="text-mzansi-gold" />
-                   </div>
-                   <h4 className="text-xs font-black uppercase italic leading-none mb-2">{markets[1].title}</h4>
-                   <p className="text-[9px] opacity-60">Trending topic of the day</p>
-                 </motion.div>
-               </>
-             )}
-
-             {markets.length < 2 && (
-               <>
-                 <motion.div 
-                   initial={{ opacity: 0, x: -50, rotate: -10 }}
-                   animate={{ opacity: 1, x: 0 }}
-                   transition={{ duration: 1.2, delay: 0.8 }}
-                   className="absolute top-[45%] left-[8%] w-[240px] bento-card border-white/5 bg-black/40 backdrop-blur-sm p-4 animate-float hidden xl:block"
-                 >
-                   <div className="flex items-center gap-2 mb-2">
-                     <div className="w-6 h-6 rounded-full bg-mzansi-green/20 flex items-center justify-center text-[10px] text-mzansi-green font-bold">B</div>
-                     <div className="text-[10px] font-bold">@Banyana_Fans</div>
-                   </div>
-                   <p className="text-[10px] font-medium leading-tight mb-2">Another historical win! The ladies are carrying the flag high 🇿🇦🇿🇦 #BanyanaBanyana</p>
-                   <div className="flex items-center gap-3 text-[8px] opacity-40">
-                     <span>🔄 412</span>
-                     <span>❤️ 8.5k</span>
-                   </div>
-                 </motion.div>
-
-                 <motion.div 
-                   initial={{ opacity: 0, x: 50, rotate: 5 }}
-                   animate={{ opacity: 1, x: 0 }}
-                   transition={{ duration: 1.5, delay: 0.9 }}
-                   className="absolute top-[55%] right-[10%] w-[200px] border border-white/5 bg-gradient-to-br from-mzansi-gold/5 to-transparent backdrop-blur-md p-4 rounded-3xl animate-float-delayed hidden xl:block"
-                 >
-                   <div className="flex items-center justify-between mb-2">
-                     <div className="text-[8px] font-black uppercase tracking-widest text-mzansi-gold">Trending Hub</div>
-                     <Zap size={12} className="text-mzansi-gold" />
-                   </div>
-                   <h4 className="text-xs font-black uppercase italic leading-none mb-2">Konka Sunday Vibe?</h4>
-                   <p className="text-[9px] opacity-60">8.2k people weighing in right now</p>
-                 </motion.div>
-               </>
-             )}
-
-             <motion.div 
-               initial={{ opacity: 0, scale: 0.5 }}
-               animate={{ opacity: 1, scale: 1 }}
-               transition={{ duration: 0.5, delay: 1.2 }}
-               className="absolute top-[15%] left-[45%] bg-white/5 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 flex items-center gap-2 hidden lg:flex"
-             >
-               <div className="w-1.5 h-1.5 rounded-full bg-mzansi-red animate-pulse" />
-               <span className="text-[8px] font-black uppercase tracking-[0.2em] opacity-60 italic">Live National Consensus</span>
-             </motion.div>
-          </div>
-
-          {/* Top Navbar */}
-          <header className="relative z-50 flex items-center justify-between px-6 py-6 md:px-12">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 flex items-center justify-center rounded-xl pulse-gradient shadow-lg">
-                <TrendingUp size={24} className="text-white" />
-              </div>
-              <span className="text-2xl font-black italic tracking-tighter uppercase">Pulse</span>
-            </div>
-            
-            <div className="flex items-center gap-3">
-               <button 
-                onClick={loginWithGoogle}
-                className="flex items-center gap-3 px-4 md:px-6 py-2.5 md:py-3 bg-white text-black text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-mzansi-gold transition-all shadow-xl"
-               >
-                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" className="w-4 h-4 md:w-5 md:h-5" alt="Google" />
-                 <span className="hidden sm:inline">Sign in with Google</span>
-                 <span className="sm:hidden">Sign In</span>
-               </button>
-            </div>
-          </header>
-
-          {/* Hero Section */}
-          <main className="relative z-10 container mx-auto px-6 flex flex-col items-center justify-center min-h-[80vh] text-center pt-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="max-w-4xl"
-            >
-              <div className="text-xs md:text-sm font-black uppercase tracking-[0.3em] mb-4 opacity-100 text-mzansi-gold">The National Sentiment Monitor</div>
-              <h1 className="text-5xl md:text-8xl lg:text-9xl font-black italic uppercase tracking-tighter leading-[0.85] mb-8 flex flex-col">
-                <span>How does Mzansi</span>
-                <span className="text-pulse-gradient">feel today?</span>
-              </h1>
-              
-              <p className="max-w-2xl mx-auto text-white/70 text-sm md:text-base mb-12 font-medium leading-relaxed">
-                Opinions are divided. Follow the country’s collective, real-time sentiment across politics, business, sport, culture, entertainment, and more - from the perspective of everyday South Africans.
-              </p>
-
-              {/* Topic Preview Section (Integrated into Hero) */}
-              <div className="relative z-10 w-full max-w-6xl mx-auto mb-20">
-                <div className="flex flex-col items-center mb-10">
-                  <div className="h-px w-12 bg-white/10 mb-4" />
-                  <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/30">Active Pulse</h2>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {landingPreviewMarkets.map((m, i) => (
-                    <motion.div 
-                      key={m.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.8 + (i * 0.1) }}
-                      className="bento-card border-white/5 bg-white/[0.03] backdrop-blur-md group cursor-default p-4 rounded-[2.5rem] overflow-hidden"
-                    >
-                      <div className="relative aspect-[16/9] bg-white/5 rounded-[1.8rem] mb-5 overflow-hidden">
-                        {m.imageUrl || (m.imageUrls && m.imageUrls[0]) ? (
-                          <img 
-                            src={m.imageUrl || m.imageUrls![0]} 
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                            alt={m.title}
-                            referrerPolicy="no-referrer"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-white/5">
-                            <TrendingUp size={24} className="text-white/10" />
-                          </div>
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                        <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                          <span className="text-[10px] font-black uppercase text-mzansi-gold tracking-widest px-2.5 py-1 bg-mzansi-gold/20 backdrop-blur-md rounded-full border border-mzansi-gold/20">
-                            {m.category}
-                          </span>
-                        </div>
-                      </div>
-
-                      <h3 className="text-base font-bold leading-snug group-hover:text-mzansi-gold transition-colors mb-6 px-1 line-clamp-2 text-left">{m.title}</h3>
-                      <div className="space-y-4 px-1">
-                        {m.outcomes.slice(0, 2).map(o => (
-                          <div key={o.id} className="w-full">
-                            <div className="flex justify-between text-[9px] uppercase font-black mb-1.5 px-0.5">
-                              <span className="opacity-40">{o.label}</span>
-                              <span className={cn(o.id === 'yes' ? 'text-mzansi-green' : 'text-mzansi-red')}>{o.sentimentPercentage}%</span>
-                            </div>
-                            <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
-                              <motion.div 
-                                initial={{ width: 0 }}
-                                animate={{ width: `${o.sentimentPercentage}%` }}
-                                transition={{ delay: 1.5 + (i * 0.2), duration: 1.5, ease: "easeOut" }}
-                                className={cn(
-                                  "h-full rounded-full",
-                                  o.id === 'yes' ? 'bg-mzansi-green shadow-[0_0_10px_rgba(46,125,50,0.4)]' : 'bg-mzansi-red shadow-[0_0_10px_rgba(198,40,40,0.4)]'
-                                )}
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                      <div className="mt-6 flex justify-center">
-                        <button 
-                          onClick={() => loginWithGoogle()}
-                          className="text-[9px] font-black uppercase tracking-widest text-white/20 hover:text-white transition-colors"
-                        >
-                          Sign in to weigh in
-                        </button>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-col items-center gap-6">
-                {!showAuthInput ? (
-                  <button 
-                    onClick={() => setShowAuthInput(true)}
-                    className="group relative px-10 py-5 rounded-2xl overflow-hidden shadow-2xl transition-all hover:scale-105 hover:shadow-mzansi-red/20"
-                  >
-                    <div className="absolute inset-0 pulse-gradient" />
-                    <div className="relative z-10 flex items-center gap-3 text-white font-black uppercase tracking-[0.2em] text-xs md:text-sm">
-                      <TrendingUp size={20} className="group-hover:rotate-12 transition-transform" />
-                      CREATE ACCOUNT
-                    </div>
-                  </button>
-                ) : (
-                  <div className="w-full max-w-md bg-black/60 p-8 rounded-[2.5rem] border border-white/10 backdrop-blur-3xl shadow-2xl animate-in fade-in zoom-in duration-300">
-                    <div className="flex items-center justify-between mb-8">
-                      <h2 className="text-xl font-black uppercase italic tracking-tighter">
-                        {isRegistering ? "Create Account" : "Secure Sign In"}
-                      </h2>
-                      <button 
-                        onClick={() => {
-                          setShowAuthInput(false);
-                          setAuthError(null);
-                        }}
-                        className="p-2 hover:bg-white/5 rounded-full transition-colors"
-                      >
-                        <X size={20} />
-                      </button>
-                    </div>
-
-                    <div className="space-y-6">
-                      <button 
-                        onClick={loginWithGoogle}
-                        className="w-full py-4 bg-white text-black font-black uppercase tracking-widest text-[10px] rounded-2xl hover:bg-mzansi-gold transition-all flex items-center justify-center gap-3"
-                      >
-                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" className="w-4 h-4" alt="Google" />
-                        Continue with Google
-                      </button>
-
-                      <div className="relative">
-                        <div className="absolute inset-0 flex items-center px-4"><div className="w-full border-t border-white/5" /></div>
-                        <div className="relative flex justify-center text-xs uppercase font-black tracking-widest"><span className="bg-black/60 px-2 text-white/20">or</span></div>
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-mzansi-gold block text-left pl-1">Email Address</label>
-                        <input 
-                          type="email" 
-                          placeholder="your@email.com"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className="w-full bg-black/40 border border-white/10 rounded-2xl p-5 text-lg focus:outline-none focus:border-mzansi-gold transition-all"
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-mzansi-gold block text-left pl-1">Password</label>
-                        <input 
-                          type="password" 
-                          placeholder="••••••••"
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          className="w-full bg-black/40 border border-white/10 rounded-2xl p-5 text-lg focus:outline-none focus:border-mzansi-gold transition-all"
-                        />
-                      </div>
-                      
-                      {authError && (
-                        <div className="p-4 bg-mzansi-red/10 border border-mzansi-red/20 rounded-xl flex items-start gap-3 text-mzansi-red text-xs font-bold animate-pulse text-left">
-                          <AlertCircle size={16} className="shrink-0" />
-                          <span>{authError}</span>
-                        </div>
-                      )}
-
-                      <button 
-                        disabled={isAuthLoading}
-                        onClick={handleEmailAuth}
-                        className="w-full py-5 bg-mzansi-gold text-black font-black uppercase tracking-widest rounded-2xl hover:bg-white hover:scale-105 active:scale-95 transition-all shadow-xl shadow-mzansi-gold/20 flex items-center justify-center gap-2"
-                      >
-                        {isAuthLoading ? "Authenticating..." : (isRegistering ? "Register Now" : "Sign In to Pulse")}
-                        {!isAuthLoading && (isRegistering ? <Plus size={16} /> : <CheckCircle2 size={16} />)}
-                      </button>
-
-                      <div className="flex flex-col gap-3">
-                        <button 
-                          onClick={() => setIsRegistering(!isRegistering)}
-                          className="w-full text-[10px] uppercase font-black tracking-widest text-white/60 hover:text-white"
-                        >
-                          {isRegistering ? "Already have an account? Sign In" : "New to Pulse? Create Account"}
-                        </button>
-                        
-                        {!isRegistering && (
-                          <button 
-                            onClick={handleResetPassword}
-                            className="text-[9px] uppercase font-bold text-white/30 hover:text-white transition-colors"
-                          >
-                            Forgot Password?
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                )}
-                
-                <div className="mt-12 flex flex-col items-center gap-6">
-                  {!showAuthInput && (
-                    <button 
-                      onClick={() => setShowAuthInput(true)}
-                      className="text-[10px] font-black uppercase tracking-[0.4em] text-white/30 hover:text-white transition-all flex items-center gap-2 group"
-                    >
-                      <Mail size={12} className="group-hover:scale-110 transition-transform" />
-                      Sign in with email
-                    </button>
-                  )}
-                  
-                  <div className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-white/40">
-                    <span className="text-pink-500">follow.</span> <span className="text-purple-500">influence.</span> <span className="text-mzansi-gold">shape</span> the mood of the country in real-time.
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </main>
-
-          {/* Landing Footer */}
-          <footer className="relative z-10 py-12 px-6 border-t border-white/5 bg-black/20 backdrop-blur-xl mt-32">
-            <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-              <div className="flex flex-col items-center md:items-start gap-1">
-                <div className="text-xl font-black uppercase italic tracking-tighter text-white/40">PULSE</div>
-                <p className="text-[9px] font-black uppercase tracking-widest text-white/10">The pulse of the nation, real-time sentiment.</p>
-              </div>
-              
-              <div className="flex gap-10">
-                <button 
-                  onClick={() => window.open('/terms', '_blank')}
-                  className="text-[10px] font-black uppercase tracking-widest text-white/20 hover:text-mzansi-gold transition-colors"
-                >
-                  Terms of Service
-                </button>
-                <button 
-                  onClick={() => window.open('/privacy', '_blank')}
-                  className="text-[10px] font-black uppercase tracking-widest text-white/20 hover:text-mzansi-gold transition-colors"
-                >
-                  Privacy Policy
-                </button>
-              </div>
-            </div>
-          </footer>
-        </div>
-      );
-    }
 
   const getSentimentTierData = (percentage: number, isYes: boolean = true) => {
     if (percentage === 50) return { label: 'Split Decision', color: 'text-white/40', border: 'border-white/10', bg: 'bg-white/5' };
@@ -1539,8 +1046,11 @@ export default function App() {
     return null;
   };
 
+  const isHomeView = viewMode === 'Explore' && !selectedMarket;
+
   return (
     <div className="flex flex-col h-screen bg-bento-bg text-white selection:bg-mzansi-gold selection:text-black font-sans">
+      {!isHomeView && (
       <nav className="h-20 flex items-center justify-between px-6 border-b border-bento-border transition-all duration-300 backdrop-blur-xl sticky top-0 z-[100] shrink-0">
         <div className="flex items-center gap-3">
           {user && (
@@ -1627,6 +1137,7 @@ export default function App() {
           )}
         </div>
       </nav>
+      )}
 
       <div className="flex flex-1 overflow-hidden relative">
         {/* Mobile Menu & Sidebar always active for stability */}
@@ -1747,7 +1258,7 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {user && (
+        {user && !isHomeView && (
           <aside className="w-60 border-r border-bento-border hidden md:flex flex-col p-6 gap-6 overflow-y-auto shrink-0 bg-[#0a0a0b] z-20">
             <div>
               <div className="text-[10px] uppercase tracking-widest font-bold text-bento-muted mb-4">Pulse Feed</div>
@@ -1827,6 +1338,35 @@ export default function App() {
           }}
           className="flex-1 overflow-y-auto relative bg-[#0a0a0b]"
         >
+          {isHomeView ? (
+            <PulseHome
+              markets={markets}
+              user={user}
+              profile={profile}
+              activeCategory={activeCategory}
+              onCategoryChange={(category) => setActiveCategory(category)}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              onOpenTopic={(market) => setSelectedMarket(market)}
+              onSignInGoogle={loginWithGoogle}
+              onSignOut={logout}
+              onOpenCreate={handleOpenCreateMarket}
+              onOpenProfile={() => setShowProfileEdit(true)}
+              onOpenAdmin={() => setShowCommandCenter(true)}
+              onOpenPortfolio={() => setViewMode('Portfolio')}
+              isAdmin={isAdmin}
+              authEmail={email}
+              authPassword={password}
+              authError={authError}
+              authLoading={isAuthLoading}
+              isRegistering={isRegistering}
+              onEmailChange={setEmail}
+              onPasswordChange={setPassword}
+              onAuthSubmit={handleEmailAuth}
+              onToggleRegister={() => setIsRegistering((value) => !value)}
+              onResetPassword={handleResetPassword}
+            />
+          ) : (
           <div className="flex flex-col flex-1 min-w-0">
             <div className="w-full">
               <div className="max-w-[1400px] mx-auto px-4 py-8 md:px-6">
@@ -3154,6 +2694,7 @@ export default function App() {
         </div>
       </div>
     </div>
+          )}
   </main>
 </div>
 
@@ -3990,7 +3531,7 @@ export default function App() {
 
       {/* Bottom Navigation for Mobile */}
       <AnimatePresence>
-        {showBottomNav && !selectedMarket && (
+        {showBottomNav && !selectedMarket && !isHomeView && (
           <motion.div 
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}

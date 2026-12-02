@@ -4,7 +4,17 @@ import { SeedingJob, SuggestedComment, SentimentBias, ActivityDuration, Engageme
 import { GoogleGenAI } from "@google/genai";
 import { MarketService } from './marketService';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+let aiClient: GoogleGenAI | null = null;
+const getAI = () => {
+  if (!aiClient) {
+    const apiKey = (import.meta as any).env?.VITE_GEMINI_API_KEY || (process.env as any)?.GEMINI_API_KEY;
+    if (!apiKey) {
+      throw new Error('GEMINI_API_KEY is not configured.');
+    }
+    aiClient = new GoogleGenAI({ apiKey });
+  }
+  return aiClient;
+};
 
 // Random South African usernames for bot interaction
 const MZANSI_BOTS = [
@@ -46,7 +56,7 @@ export const SimulationService = {
   },
 
   async generateSuggestedComments(pulseTitle: string): Promise<string[]> {
-    const response = await ai.models.generateContent({
+    const response = await getAI().models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `Generate 5 short, direct comments for a social media topic about: "${pulseTitle}".
       
